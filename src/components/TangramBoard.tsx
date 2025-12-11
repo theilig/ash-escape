@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 type TangramPiece = {
   id: string
@@ -20,13 +20,62 @@ type PieceState = {
 }
 
 const PIECES: TangramPiece[] = [
-  { id: 'large-1', color: '#6dd3ff', points: '0,0 80,0 40,40', initial: { x: 10, y: 10 }, letter: 'D' },
-  { id: 'large-2', color: '#82ffa1', points: '0,0 40,40 0,80', initial: { x: 110, y: 10 }, letter: 'L' },
-  { id: 'medium', color: '#ffb36d', points: '0,0 60,0 0,60', initial: { x: 210, y: 10 }, letter: 'N' },
-  { id: 'square', color: '#ff7f9f', points: '0,0 40,0 40,40 0,40', initial: { x: 310, y: 10 }, letter: 'A' },
-  { id: 'para', color: '#c0a6ff', points: '0,0 60,0 40,40 -20,40', initial: { x: 410, y: 10 }, letter: 'C' },
-  { id: 'small-1', color: '#ffd86d', points: '0,0 40,0 0,40', initial: { x: 510, y: 10 }, letter: 'E' },
-  { id: 'small-2', color: '#7dd6c6', points: '0,0 40,0 0,40', initial: { x: 580, y: 10 }, letter: 'S' },
+  {
+    id: 'large-1',
+    color: '#6dd3ff',
+    points: '0,0 0,100 50,50',
+    initial: { x: 345, y: 189 },
+    letter: 'L',
+    initialRotation: 45,
+  },
+  {
+    id: 'large-2',
+    color: '#82ffa1',
+    points: '0,100 100,100 50,50',
+    initial: { x: 202, y: 193 },
+    letter: 'S',
+    initialRotation: -45,
+  },
+  {
+    id: 'medium',
+    color: '#ffb36d',
+    points: '50,50 100,100 100,50',
+    initial: { x: 160, y: 125 },
+    letter: 'N',
+    initialRotation: -15,
+  },
+  {
+    id: 'square',
+    color: '#ff7f9f',
+    points: '50,50 75,25 100,50 75,75',
+    initial: { x: 238, y: 154 },
+    letter: 'A',
+    initialRotation: 45,
+  },
+  {
+    id: 'para',
+    color: '#c0a6ff',
+    points: '0,0 0,50 25,75 25,25',
+    initial: { x: 319, y: 120 },
+    letter: 'C',
+    initialRotation: 45,
+  },
+  {
+    id: 'small-1',
+    color: '#ffd86d',
+    points: '50,0 100,0, 75,25',
+    initial: { x: 306, y: 262},
+    letter: 'D',
+    initialRotation: 225,
+  },
+  {
+    id: 'small-2',
+    color: '#7dd6c6',
+    points: '25,25 75,25 50,50',
+    initial: { x: 237, y: 155 },
+    letter: 'E',
+    initialRotation: 45,
+  },
 ]
 
 const TangramBoard = () => {
@@ -43,6 +92,10 @@ const TangramBoard = () => {
   )
   const [activePiece, setActivePiece] = useState<string | null>(null)
   const [hoveredPiece, setHoveredPiece] = useState<string | null>(null)
+
+  useEffect(() => {
+    boardRef.current?.focus()
+  }, [])
 
   const handleDrop = (event: React.DragEvent) => {
     event.preventDefault()
@@ -90,7 +143,6 @@ const TangramBoard = () => {
         aria-label="Tangram board"
         tabIndex={0}
         onKeyDown={handleKeyDown}
-        onMouseEnter={() => boardRef.current?.focus()}
       >
         <svg className="tangram-svg" width="100%" height="100%" viewBox="0 0 600 400">
           {labeledPieces.map((piece) => {
@@ -152,7 +204,6 @@ const TangramBoard = () => {
           })}
         </svg>
       </div>
-      <p className="tangram-tip">Drag pieces onto the grid; rotate mentally and fit the silhouette of your choice.</p>
     </div>
   )
 }

@@ -6,18 +6,26 @@ import PuzzleLayout from './components/PuzzleLayout'
 import PuzzleOnePage from './pages/PuzzleOnePage'
 import PuzzleTwoPage from './pages/PuzzleTwoPage'
 import PuzzleThreePage from './pages/PuzzleThreePage'
+import PuzzleFourPage from './pages/PuzzleFourPage'
+import PuzzleFivePage from './pages/PuzzleFivePage'
+import PuzzleSixPage from './pages/PuzzleSixPage'
 import SuccessPage from './pages/SuccessPage'
 import FailurePage from './pages/FailurePage'
+import TestPage from './pages/TestPage'
 
 const App = () => (
   <GameProvider>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/test" element={<TestPage />} />
         <Route element={<PuzzleLayout />}>
-          <Route path="/puzzle/1" element={<PuzzleThreePage />} />
+          <Route path="/puzzle/1" element={<PuzzleOnePage />} />
           <Route path="/puzzle/2" element={<PuzzleTwoPage />} />
-          <Route path="/puzzle/3" element={<PuzzleOnePage />} />
+          <Route path="/puzzle/3" element={<PuzzleThreePage />} />
+          <Route path="/puzzle/4" element={<PuzzleFourPage />} />
+          <Route path="/puzzle/5" element={<PuzzleFivePage />} />
+          <Route path="/puzzle/6" element={<PuzzleSixPage />} />
         </Route>
         <Route path="/success" element={<SuccessPage />} />
         <Route path="/failure" element={<FailurePage />} />

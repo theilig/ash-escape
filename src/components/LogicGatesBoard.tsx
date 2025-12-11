@@ -1,0 +1,196 @@
+import { useState } from 'react'
+
+const LogicGatesBoard = () => {
+  // Input states (a-h)
+  const [inputs, setInputs] = useState<Record<string, boolean>>({
+    a: false,
+    b: false,
+    c: false,
+    d: false,
+    e: false,
+    f: false,
+    g: false,
+    h: false,
+  })
+
+  const [testNumber, setTestNumber] = useState('')
+
+  const toggleInput = (id: string) => {
+    setInputs(prev => ({ ...prev, [id]: !prev[id] }))
+  }
+
+  // Criterion evaluation functions
+  const hasMoreOddThanEven = (num: string): boolean => {
+    let oddCount = 0
+    let evenCount = 0
+    for (const digit of num) {
+      const d = parseInt(digit)
+      if (d % 2 === 0) evenCount++
+      else oddCount++
+    }
+    return oddCount > evenCount
+  }
+
+  const hasLessThan12Digits = (num: string): boolean => {
+    return num.length < 12
+  }
+
+  const isDivisibleBy9 = (num: string): boolean => {
+    const n = parseInt(num)
+    return !isNaN(n) && n % 9 === 0
+  }
+
+  const isInFirstDigitsOfPi = (num: string): boolean => {
+    const piDigits = '31415926535897932384626433832795028841971693993751'
+    return piDigits.includes(num)
+  }
+
+  const containsTwoDigitPerfectSquare = (num: string): boolean => {
+    const perfectSquares = ['16', '25', '36', '49', '64', '81']
+    return perfectSquares.some(sq => num.includes(sq))
+  }
+
+  const isLargerWhenReversed = (num: string): boolean => {
+    const reversed = num.split('').reverse().join('')
+    return parseInt(reversed) > parseInt(num)
+  }
+
+  const containsPerfectNumber = (num: string): boolean => {
+    const perfectNumbers = ['6', '28', '496', '8128']
+    return perfectNumbers.some(pn => num.includes(pn))
+  }
+
+  const startsWithTwoDigitPrime = (num: string): boolean => {
+    if (num.length < 2) return false
+    const firstTwo = num.substring(0, 2)
+    const twoDigitPrimes = ['11', '13', '17', '19', '23', '29', '31', '37', '41', '43', '47', '53', '59', '61', '67', '71', '73', '79', '83', '89', '97']
+    return twoDigitPrimes.includes(firstTwo)
+  }
+
+  const handleSubmit = () => {
+    if (!testNumber) return
+
+    setInputs({
+      a: hasMoreOddThanEven(testNumber),
+      b: hasLessThan12Digits(testNumber),
+      c: isDivisibleBy9(testNumber),
+      d: isInFirstDigitsOfPi(testNumber),
+      e: containsTwoDigitPerfectSquare(testNumber),
+      f: isLargerWhenReversed(testNumber),
+      g: containsPerfectNumber(testNumber),
+      h: startsWithTwoDigitPrime(testNumber),
+    })
+  }
+
+  // Helper to get input value
+  const getInput = (name: string): boolean => inputs[name] || false
+
+  // Layer 1 - Custom logic expressions
+  const i = !(getInput('a') && getInput('b'))  // NOT(A AND B)
+  const j = getInput('c') || !getInput('d')     // C OR (NOT D)
+  const k = getInput('e') || getInput('f')      // E OR F
+  const l = !(getInput('g') && getInput('h'))   // NOT(G AND H)
+  const m = !getInput('a') || getInput('e')     // NOT(A) OR E
+  const n = !getInput('b') || getInput('f')     // NOT(B) OR F
+  const o = getInput('c') || !getInput('g')     // C OR NOT(G)
+  const p = !(getInput('d') && getInput('h'))   // NOT(D AND H)
+
+  // Layer 2
+  const q = i || j                               // I OR J
+  const r = k || l                               // K OR L
+  const s = !(m && n)                            // NOT(M AND N)
+  const t = o || p                               // O OR P
+
+  // Layer 3
+  const u = !(q || r)                            // NOT(Q OR R)
+  const v = s && !t                              // S AND NOT(T)
+
+  // Final
+  const w = u && v                               // U AND V
+
+  const renderInput = (id: string) => (
+    <div key={id} className="logic-input" onClick={() => toggleInput(id)}>
+      <div className={`logic-node ${inputs[id] ? 'logic-node--true' : 'logic-node--false'}`}>
+        {id.toUpperCase()}
+      </div>
+      <div className="logic-value">{inputs[id] ? 'TRUE' : 'FALSE'}</div>
+    </div>
+  )
+
+  const renderGate = (id: string, label: string, output: boolean) => {
+    return (
+      <div key={id} className="logic-gate">
+        <div className="logic-gate-label">{id.toUpperCase()}</div>
+        <div className="logic-gate-inputs">{label}</div>
+        <div className={`logic-node ${output ? 'logic-node--true' : 'logic-node--false'}`}>
+          {output ? 'TRUE' : 'FALSE'}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="logic-gates-container">
+      <div className="logic-test-input">
+        <input
+          type="text"
+          value={testNumber}
+          onChange={(e) => setTestNumber(e.target.value)}
+          placeholder="Enter a number"
+          className="logic-number-input"
+        />
+        <button onClick={handleSubmit} className="logic-submit-btn">
+          Submit
+        </button>
+      </div>
+
+      <div className="logic-row">
+        <div className="logic-row-label">Inputs</div>
+        <div className="logic-row-content">
+          {['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map(renderInput)}
+        </div>
+      </div>
+
+      <div className="logic-row">
+        <div className="logic-row-label">Layer 1</div>
+        <div className="logic-row-content">
+          {renderGate('i', 'NOT(A AND B)', i)}
+          {renderGate('j', 'C OR (NOT D)', j)}
+          {renderGate('k', 'E OR F', k)}
+          {renderGate('l', 'NOT(G AND H)', l)}
+          {renderGate('m', 'NOT(A) OR E', m)}
+          {renderGate('n', 'NOT(B) OR F', n)}
+          {renderGate('o', 'C OR NOT(G)', o)}
+          {renderGate('p', 'NOT(D AND H)', p)}
+        </div>
+      </div>
+
+      <div className="logic-row">
+        <div className="logic-row-label">Layer 2</div>
+        <div className="logic-row-content">
+          {renderGate('q', 'I OR J', q)}
+          {renderGate('r', 'K OR L', r)}
+          {renderGate('s', 'NOT(M AND N)', s)}
+          {renderGate('t', 'O OR P', t)}
+        </div>
+      </div>
+
+      <div className="logic-row">
+        <div className="logic-row-label">Layer 3</div>
+        <div className="logic-row-content">
+          {renderGate('u', 'NOT(Q OR R)', u)}
+          {renderGate('v', 'S AND NOT(T)', v)}
+        </div>
+      </div>
+
+      <div className="logic-row">
+        <div className="logic-row-label">Output</div>
+        <div className="logic-row-content">
+          {renderGate('w', 'U AND V', w)}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default LogicGatesBoard

@@ -25,18 +25,39 @@ const PuzzleView = ({
 }: PuzzleViewProps) => {
   const [attempt, setAttempt] = useState('')
   const [revealedHints, setRevealedHints] = useState(0)
+  const [lastRevealTime, setLastRevealTime] = useState<number | null>(null)
   const { timeRemaining, totalDuration } = useGame()
 
   const elapsedMs = totalDuration - timeRemaining
-  const minutesUnlocked = Math.floor(elapsedMs / 60000)
-  const maxRevealable = Math.min(minutesUnlocked, hints.length)
-  const canRevealNext = revealedHints < maxRevealable
+  
+  // First hint requires 1 minute elapsed
+  // Subsequent hints require 1 minute since last reveal
+  const canRevealNext = (() => {
+    if (revealedHints >= hints.length) return false
+    if (revealedHints === 0) {
+      return elapsedMs >= 60000
+    }
+    if (lastRevealTime === null) return false
+    const timeSinceLastReveal = elapsedMs - lastRevealTime
+    return timeSinceLastReveal >= 60000
+  })()
+
   const allHintsRevealed = revealedHints >= hints.length
-  const nextUnlockMs = Math.max((revealedHints + 1) * 60000 - elapsedMs, 0)
+  
+  const nextUnlockMs = (() => {
+    if (allHintsRevealed) return 0
+    if (revealedHints === 0) {
+      return Math.max(60000 - elapsedMs, 0)
+    }
+    if (lastRevealTime === null) return 0
+    const timeSinceLastReveal = elapsedMs - lastRevealTime
+    return Math.max(60000 - timeSinceLastReveal, 0)
+  })()
 
   const handleRevealHint = () => {
     if (canRevealNext) {
       setRevealedHints((value) => Math.min(value + 1, hints.length))
+      setLastRevealTime(elapsedMs)
     }
   }
 

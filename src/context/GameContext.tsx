@@ -30,8 +30,8 @@ interface GameContextValue {
 }
 
 const INITIAL_DURATION_MS = 60 * 60 * 1000
-const TOTAL_PUZZLES = 3
-const MIN_RATE = 2 / 3
+const TOTAL_PUZZLES = 6
+const MIN_RATE = 0.5  // Timer ticks at least 1 second per 2 real seconds
 const MAX_RATE = 2
 const TARGET_VELOCITY = TOTAL_PUZZLES / (INITIAL_DURATION_MS / 1000)
 
@@ -47,6 +47,9 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
   const [status, setStatus] = useState<GameStatus>('idle')
   const [timeRemaining, setTimeRemaining] = useState(INITIAL_DURATION_MS)
   const [progress, setProgress] = useState<ProgressState>(defaultProgress)
+  const gameStartTimeRef = useRef<number | null>(null)
+  const rafIdRef = useRef<number | null>(null)
+  const lastUpdateTimeRef = useRef<number>(Date.now())
 
   const statusRef = useRef(status)
   const progressRef = useRef(progress)
@@ -60,9 +63,38 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
   }, [progress])
 
   useEffect(() => {
-    if (status !== 'running') return
+    // Only run the animation loop when status is 'running'
+    if (status !== 'running') {
+      // Stop the loop if it was running
+      if (rafIdRef.current !== null) {
+        console.log('Status changed to', status, '- stopping animation loop')
+        cancelAnimationFrame(rafIdRef.current)
+        rafIdRef.current = null
+      }
+      return
+    }
 
-    const timerId = window.setInterval(() => {
+    // Status is 'running' - start the loop if not already running
+    if (rafIdRef.current !== null) {
+      console.log('Animation loop already running')
+      return
+    }
+
+    console.log('Starting requestAnimationFrame loop for status:', status)
+    lastUpdateTimeRef.current = Date.now()
+    
+    const tick = () => {
+      // Double-check status
+      if (statusRef.current !== 'running') {
+        console.log('Status changed to', statusRef.current, 'stopping loop')
+        rafIdRef.current = null
+        return
+      }
+      
+      const now = Date.now()
+      const realElapsed = now - lastUpdateTimeRef.current
+      lastUpdateTimeRef.current = now
+      
       setTimeRemaining((prev) => {
         if (prev <= 0) {
           if (statusRef.current === 'running') {
@@ -72,7 +104,8 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
         }
 
         const rate = computeRate(prev, progressRef.current)
-        const next = Math.max(prev - 1000 * rate, 0)
+        const gameTimeElapsed = realElapsed * rate
+        const next = Math.max(prev - gameTimeElapsed, 0)
 
         if (next === 0 && statusRef.current === 'running') {
           setStatus('failure')
@@ -80,19 +113,39 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
 
         return next
       })
-    }, 1000)
 
-    return () => window.clearInterval(timerId)
-  }, [status])
+      // Schedule next frame only if still running
+      if (statusRef.current === 'running') {
+        rafIdRef.current = requestAnimationFrame(tick)
+      } else {
+        rafIdRef.current = null
+      }
+    }
+
+    // Start the loop
+    rafIdRef.current = requestAnimationFrame(tick)
+    console.log('Animation loop started')
+
+    // Cleanup when status changes or unmount
+    return () => {
+      console.log('Cleaning up animation frame', rafIdRef.current)
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current)
+        rafIdRef.current = null
+      }
+    }
+  }, [status]) // Depend on status so it restarts/stops when status changes
 
   const startGame = useCallback(() => {
+    const initialProgress = {
+      solvedCount: 0,
+      lastSolvedAt: null,
+      lastVelocity: TARGET_VELOCITY,
+    }
+    gameStartTimeRef.current = Date.now()
     setStatus('running')
     setTimeRemaining(INITIAL_DURATION_MS)
-    setProgress({
-      solvedCount: 0,
-      lastSolvedAt: Date.now(),
-      lastVelocity: TARGET_VELOCITY,
-    })
+    setProgress(initialProgress)
   }, [])
 
   const completePuzzle = useCallback((nextSolvedCount: number) => {
@@ -154,6 +207,10 @@ export const useGame = (): GameContextValue => {
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max)
 
 const computeRate = (remainingMs: number, progress: ProgressState) => {
+  // Safety check: ensure we have valid inputs
+  if (!isFinite(remainingMs) || remainingMs < 0) return 1
+  if (!progress || typeof progress.solvedCount !== 'number') return 1
+  
   const remainingRatio = remainingMs / INITIAL_DURATION_MS
   const timeUsedRatio = 1 - remainingRatio
   const progressRatio = progress.solvedCount / TOTAL_PUZZLES
@@ -164,6 +221,10 @@ const computeRate = (remainingMs: number, progress: ProgressState) => {
   const velocityAdjustment = -velocityDelta * 0.2
 
   const rawRate = 1 + paceAdjustment + velocityAdjustment
+  
+  // Ensure rate is always a valid number
+  if (!isFinite(rawRate) || isNaN(rawRate)) return 1
+  
   return clamp(rawRate, MIN_RATE, MAX_RATE)
 }
 
