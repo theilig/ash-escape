@@ -86,20 +86,20 @@ const LogicGatesBoard = () => {
   const getInput = (name: string): boolean => inputs[name] || false
 
   // Layer 1 - Custom logic expressions
-  const i = !(getInput('a') && getInput('b'))  // NOT(A AND B)
+  const i = getInput('a') && getInput('b')      // A AND B
   const j = getInput('c') || !getInput('d')     // C OR (NOT D)
   const k = getInput('e') || getInput('f')      // E OR F
-  const l = !(getInput('g') && getInput('h'))   // NOT(G AND H)
+  const l = getInput('g') && getInput('h')      // G AND H
   const m = !getInput('a') || getInput('e')     // NOT(A) OR E
   const n = !getInput('b') || getInput('f')     // NOT(B) OR F
   const o = getInput('c') || !getInput('g')     // C OR NOT(G)
-  const p = !(getInput('d') && getInput('h'))   // NOT(D AND H)
+  const p = getInput('d') && getInput('h')      // D AND H
 
   // Layer 2
-  const q = i || j                               // I OR J
-  const r = k || l                               // K OR L
+  const q = !i || j                              // NOT(I) OR J
+  const r = k || !l                              // K OR NOT(L)
   const s = !(m && n)                            // NOT(M AND N)
-  const t = o || p                               // O OR P
+  const t = o || !p                              // O OR NOT(P)
 
   // Layer 3
   const u = !(q || r)                            // NOT(Q OR R)
@@ -154,24 +154,24 @@ const LogicGatesBoard = () => {
       <div className="logic-row">
         <div className="logic-row-label">Layer 1</div>
         <div className="logic-row-content">
-          {renderGate('i', 'NOT(A AND B)', i)}
+          {renderGate('i', 'A AND B', i)}
           {renderGate('j', 'C OR (NOT D)', j)}
           {renderGate('k', 'E OR F', k)}
-          {renderGate('l', 'NOT(G AND H)', l)}
+          {renderGate('l', 'G AND H', l)}
           {renderGate('m', 'NOT(A) OR E', m)}
           {renderGate('n', 'NOT(B) OR F', n)}
           {renderGate('o', 'C OR NOT(G)', o)}
-          {renderGate('p', 'NOT(D AND H)', p)}
+          {renderGate('p', 'D AND H', p)}
         </div>
       </div>
 
       <div className="logic-row">
         <div className="logic-row-label">Layer 2</div>
         <div className="logic-row-content">
-          {renderGate('q', 'I OR J', q)}
-          {renderGate('r', 'K OR L', r)}
+          {renderGate('q', 'NOT(I) OR J', q)}
+          {renderGate('r', 'K OR NOT(L)', r)}
           {renderGate('s', 'NOT(M AND N)', s)}
-          {renderGate('t', 'O OR P', t)}
+          {renderGate('t', 'O OR NOT(P)', t)}
         </div>
       </div>
 
