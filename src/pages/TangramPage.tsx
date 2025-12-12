@@ -4,7 +4,7 @@ import { useGame } from '../context/GameContext'
 import PuzzleView from '../components/PuzzleView'
 import TangramBoard from '../components/TangramBoard'
 
-const PuzzleThreePage = () => {
+const TangramPage = () => {
   const { completePuzzle } = useGame()
   const navigate = useNavigate()
   const [feedback, setFeedback] = useState<string | null>(null)
@@ -13,8 +13,8 @@ const PuzzleThreePage = () => {
     const normalized = attempt.trim().toUpperCase()
     if (normalized === 'CANDLES') {
       setFeedback(null)
-      completePuzzle(3)
-      navigate('/puzzle/4')
+      completePuzzle(1)
+      navigate('/puzzle/n')
     } else {
       setFeedback('Incorrect. Try again.')
     }
@@ -39,4 +39,4 @@ const PuzzleThreePage = () => {
   )
 }
 
-export default PuzzleThreePage
+export default TangramPage

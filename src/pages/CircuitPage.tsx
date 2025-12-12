@@ -18,8 +18,8 @@ export default function PuzzleSixPage() {
     
     // Check if the number results in W being true
     if (evaluateCircuitForNumber(trimmed)) {
-      completePuzzle(6)
-      navigate('/puzzle/7')
+      completePuzzle(5)
+      navigate('/puzzle/w')
     } else {
       setStatusMessage('Incorrect')
     }

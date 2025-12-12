@@ -3,13 +3,12 @@ import './App.css'
 import { GameProvider } from './context/GameContext'
 import LandingPage from './pages/LandingPage'
 import PuzzleLayout from './components/PuzzleLayout'
-import PuzzleOnePage from './pages/PuzzleOnePage'
-import PuzzleTwoPage from './pages/PuzzleTwoPage'
-import PuzzleThreePage from './pages/PuzzleThreePage'
-import PuzzleFourPage from './pages/PuzzleFourPage'
-import PuzzleFivePage from './pages/PuzzleFivePage'
-import PuzzleSixPage from './pages/PuzzleSixPage'
-import PuzzleSevenPage from './pages/PuzzleSevenPage'
+import TangramPage from './pages/TangramPage'
+import ChemistryPage from './pages/ChemistryPage'
+import LogoPage from './pages/LogoPage'
+import TranslationPage from './pages/TranslationPage'
+import CircuitPage from './pages/CircuitPage'
+import PasswordPage from './pages/PasswordPage'
 import SuccessPage from './pages/SuccessPage'
 import FailurePage from './pages/FailurePage'
 import TestPage from './pages/TestPage'
@@ -21,13 +20,12 @@ const App = () => (
         <Route path="/" element={<LandingPage />} />
         <Route path="/test" element={<TestPage />} />
         <Route element={<PuzzleLayout />}>
-          <Route path="/puzzle/1" element={<PuzzleOnePage />} />
-          <Route path="/puzzle/2" element={<PuzzleTwoPage />} />
-          <Route path="/puzzle/3" element={<PuzzleThreePage />} />
-          <Route path="/puzzle/4" element={<PuzzleFourPage />} />
-          <Route path="/puzzle/5" element={<PuzzleFivePage />} />
-          <Route path="/puzzle/6" element={<PuzzleSixPage />} />
-          <Route path="/puzzle/7" element={<PuzzleSevenPage />} />
+          <Route path="/puzzle/a" element={<TangramPage />} />
+          <Route path="/puzzle/n" element={<ChemistryPage />} />
+          <Route path="/puzzle/d" element={<LogoPage />} />
+          <Route path="/puzzle/r" element={<TranslationPage />} />
+          <Route path="/puzzle/e" element={<CircuitPage />} />
+          <Route path="/puzzle/w" element={<PasswordPage />} />
         </Route>
         <Route path="/success" element={<SuccessPage />} />
         <Route path="/failure" element={<FailurePage />} />

@@ -4,7 +4,7 @@ const LandingPage = () => {
   const navigate = useNavigate()
 
   const handleStart = () => {
-    navigate('/puzzle/1')
+    navigate('/puzzle/a')
   }
 
   return (

@@ -28,15 +28,6 @@ export const puzzleLocations: LocationEntry[] = [
     includeInScatter: true,
   },
   {
-    id: 'cfa-san-mateo',
-    name: 'Chick-fil-A',
-    address: '2210 Bridgepointe Pkwy, San Mateo, CA',
-    latitude: 37.5605,
-    longitude: -122.2861,
-    asset: 'Chick-fil-A_Logo.svg',
-    includeInScatter: true,
-  },
-  {
     id: 'del-taco',
     name: 'Del Taco',
     address: 'Pittman Road, Fairfield, CA',

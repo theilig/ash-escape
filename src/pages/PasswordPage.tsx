@@ -8,8 +8,8 @@ import {
   getDateForPrimeIndex,
 } from '../data/rightTruncatablePrimes'
 
-const PuzzleTwoPage = () => {
-  const { completePuzzle } = useGame()
+const PasswordPage = () => {
+  const { completePuzzle, markSuccess } = useGame()
   const navigate = useNavigate()
   const [newPassword, setNewPassword] = useState('')
   const [currentPassword, setCurrentPassword] = useState('')
@@ -62,8 +62,9 @@ const PuzzleTwoPage = () => {
       const index = getRightTruncatablePrimeIndex(currentNum)
       if (index === 60) {
         // Correct: the 61st prime
-        completePuzzle(2)
-        navigate('/puzzle/3')
+        completePuzzle(6)
+        markSuccess()
+        navigate('/success')
         return
       }
     }
@@ -125,4 +126,4 @@ const PuzzleTwoPage = () => {
   )
 }
 
-export default PuzzleTwoPage
+export default PasswordPage

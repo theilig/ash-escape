@@ -4,9 +4,9 @@ import PuzzleView from '../components/PuzzleView'
 import ChemistryMixingPuzzle from '../components/ChemistryMixingPuzzle'
 import { useGame } from '../context/GameContext'
 
-export default function PuzzleSevenPage() {
+export default function ChemistryPage() {
   const navigate = useNavigate()
-  const { completePuzzle, markSuccess } = useGame()
+  const { completePuzzle } = useGame()
   const [goalsCompleted, setGoalsCompleted] = useState(0)
 
   const handleGoalCompleted = () => {
@@ -16,11 +16,10 @@ export default function PuzzleSevenPage() {
   // Check if all 4 goals are completed
   useEffect(() => {
     if (goalsCompleted === 4) {
-      completePuzzle(7)
-      markSuccess()
-      navigate('/success')
+      completePuzzle(2)
+      navigate('/puzzle/d')
     }
-  }, [goalsCompleted, completePuzzle, markSuccess, navigate])
+  }, [goalsCompleted, completePuzzle, navigate])
 
   const hints = [
     'First hint for chemistry puzzle',

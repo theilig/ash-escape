@@ -30,7 +30,7 @@ interface GameContextValue {
 }
 
 const INITIAL_DURATION_MS = 60 * 60 * 1000
-const TOTAL_PUZZLES = 7
+const TOTAL_PUZZLES = 6
 const MIN_RATE = 0.5  // Timer ticks at least 1 second per 2 real seconds
 const MAX_RATE = 2
 const TARGET_VELOCITY = TOTAL_PUZZLES / (INITIAL_DURATION_MS / 1000)

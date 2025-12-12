@@ -8,7 +8,7 @@ export type FibonacciDragHandle = {
   startVerification: () => Promise<boolean>
 }
 
-const PuzzleFourPage = () => {
+const TranslationPage = () => {
   const { completePuzzle } = useGame()
   const navigate = useNavigate()
   const puzzleRef = useRef<FibonacciDragHandle>(null)
@@ -19,7 +19,7 @@ const PuzzleFourPage = () => {
       const isCorrect = await puzzleRef.current.startVerification()
       if (isCorrect) {
         completePuzzle(4)
-        navigate('/puzzle/5')
+        navigate('/puzzle/e')
       } else {
         setStatusMessage('Check your arrangement')
       }
@@ -41,4 +41,4 @@ const PuzzleFourPage = () => {
   )
 }
 
-export default PuzzleFourPage
+export default TranslationPage
