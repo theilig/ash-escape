@@ -9,6 +9,7 @@ import PuzzleThreePage from './pages/PuzzleThreePage'
 import PuzzleFourPage from './pages/PuzzleFourPage'
 import PuzzleFivePage from './pages/PuzzleFivePage'
 import PuzzleSixPage from './pages/PuzzleSixPage'
+import PuzzleSevenPage from './pages/PuzzleSevenPage'
 import SuccessPage from './pages/SuccessPage'
 import FailurePage from './pages/FailurePage'
 import TestPage from './pages/TestPage'
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/puzzle/4" element={<PuzzleFourPage />} />
           <Route path="/puzzle/5" element={<PuzzleFivePage />} />
           <Route path="/puzzle/6" element={<PuzzleSixPage />} />
+          <Route path="/puzzle/7" element={<PuzzleSevenPage />} />
         </Route>
         <Route path="/success" element={<SuccessPage />} />
         <Route path="/failure" element={<FailurePage />} />

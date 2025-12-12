@@ -1,31 +1,34 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import PuzzleView from '../components/PuzzleView'
-import LogicGatesBoard from '../components/LogicGatesBoard'
+import LogicGatesBoard, { evaluateCircuitForNumber } from '../components/LogicGatesBoard'
 import { useGame } from '../context/GameContext'
 
 export default function PuzzleSixPage() {
   const navigate = useNavigate()
-  const { completePuzzle, markSuccess } = useGame()
+  const { completePuzzle } = useGame()
   const [statusMessage, setStatusMessage] = useState('')
+  const [currentNumber, setCurrentNumber] = useState('')
 
   const handleSubmit = (attempt: string) => {
-    const trimmed = attempt.trim().toUpperCase()
+    const trimmed = attempt.trim()
     
-    // TODO: Add solution validation logic
-    if (trimmed === 'TEMP_SOLUTION') {
+    // Update the circuit with the current number
+    setCurrentNumber(trimmed)
+    
+    // Check if the number results in W being true
+    if (evaluateCircuitForNumber(trimmed)) {
       completePuzzle(6)
-      markSuccess()
-      navigate('/success')
+      navigate('/puzzle/7')
     } else {
       setStatusMessage('Incorrect')
     }
   }
 
   const hints = [
-    'First hint for logic gates puzzle',
-    'Second hint for logic gates puzzle',
-    'Third hint for logic gates puzzle'
+    'You can click on the inputs at the top to see what will happen if you change them from true to false and back',
+    'Try to figure out which intermediate gates need to be either true or false',
+    'Work from the bottom up'
   ]
 
   return (
@@ -38,7 +41,7 @@ export default function PuzzleSixPage() {
       statusMessage={statusMessage}
       inputLabel="Enter your answer"
     >
-      <LogicGatesBoard />
+      <LogicGatesBoard testNumber={currentNumber} />
     </PuzzleView>
   )
 }

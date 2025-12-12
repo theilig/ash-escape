@@ -967,3 +967,437 @@
   letter-spacing: 0.05em;
 }
 
+/* Chemistry Mixing Puzzle */
+.chem-puzzle-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 1rem 0;
+  width: 100%;
+}
+
+.chem-main-area {
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.chem-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 160px;
+}
+
+.chem-source {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: grab;
+  transition: all 0.2s ease;
+}
+
+.chem-source:active {
+  cursor: grabbing;
+}
+
+.chem-source:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(98, 126, 255, 0.4);
+}
+
+.chem-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chem-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.chem-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chem-formula {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'Courier New', monospace;
+}
+
+.chem-mixing-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  min-height: 400px;
+  padding: 1rem;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.chem-catalyst-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.chem-catalyst-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.chem-catalyst-controls {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.25rem;
+  border-radius: 8px;
+}
+
+.chem-catalyst-btn {
+  flex: 1;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chem-catalyst-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.chem-catalyst-btn--active {
+  background: linear-gradient(135deg, rgba(98, 126, 255, 0.6), rgba(33, 212, 253, 0.6));
+  border-color: rgba(98, 126, 255, 0.8);
+  color: #f4f6fb;
+  box-shadow: 0 2px 8px rgba(98, 126, 255, 0.3);
+}
+
+.chem-catalyst-btn--active:hover {
+  background: linear-gradient(135deg, rgba(98, 126, 255, 0.8), rgba(33, 212, 253, 0.8));
+}
+
+.chem-mixer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chem-mixer-vessel {
+  width: 200px;
+  height: 200px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.chem-mixer-vessel--exploding {
+  background: rgba(255, 89, 100, 0.3);
+  border-color: rgba(255, 89, 100, 0.8);
+  box-shadow: 0 0 30px rgba(255, 89, 100, 0.6);
+  animation: shake 0.3s ease-in-out infinite;
+}
+
+.chem-mixer-vessel--reacting {
+  background: rgba(98, 126, 255, 0.2);
+  border-color: rgba(98, 126, 255, 0.8);
+  box-shadow: 0 0 30px rgba(98, 126, 255, 0.6);
+  animation: glow 1s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(98, 126, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(98, 126, 255, 0.8);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-5px, -5px) rotate(-2deg);
+  }
+  50% {
+    transform: translate(5px, 5px) rotate(2deg);
+  }
+  75% {
+    transform: translate(-5px, 5px) rotate(-1deg);
+  }
+}
+
+.chem-explosion {
+  font-size: 3rem;
+  animation: explode 0.5s ease-in-out infinite;
+  position: absolute;
+}
+
+.chem-reaction {
+  font-size: 3rem;
+  animation: sparkle 0.8s ease-in-out infinite;
+  position: absolute;
+}
+
+@keyframes explode {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkle {
+  0% {
+    transform: scale(0.9) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1) rotate(180deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(0.9) rotate(360deg);
+    opacity: 1;
+  }
+}
+
+.chem-current-mix {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 300px;
+}
+
+.chem-current-mix-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.chem-mixer-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.chem-mixed-item {
+  padding: 0.3rem 0.6rem;
+  background: rgba(98, 126, 255, 0.2);
+  border: 1px solid rgba(98, 126, 255, 0.4);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-family: 'Courier New', monospace;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.chem-gas-tube {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chem-tube-line {
+  width: 4px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.chem-tube-outlet {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.chem-temperature-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+.chem-temperature-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.chem-temperature-controls {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.25rem;
+  border-radius: 8px;
+}
+
+.chem-temp-btn {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chem-temp-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.chem-temp-btn--active {
+  background: linear-gradient(135deg, rgba(255, 89, 100, 0.6), rgba(255, 150, 50, 0.6));
+  border-color: rgba(255, 150, 50, 0.8);
+  color: #f4f6fb;
+  box-shadow: 0 2px 8px rgba(255, 89, 100, 0.3);
+}
+
+.chem-temp-btn--active:hover {
+  background: linear-gradient(135deg, rgba(255, 89, 100, 0.8), rgba(255, 150, 50, 0.8));
+}
+
+.chem-flame {
+  font-size: 2rem;
+  animation: flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.chem-clear-btn {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #f4f6fb;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chem-clear-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.chem-spacer {
+  display: none;
+}
+
+.chem-goals {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chem-goal-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.chem-goal-beakers {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.chem-beaker {
+  opacity: 0.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chem-beaker--completed {
+  opacity: 1;
+}
+
+.chem-beaker-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(98, 126, 255, 0.9);
+  font-family: 'Courier New', monospace;
+}
+
+

@@ -1,6 +1,97 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
-const LogicGatesBoard = () => {
+interface LogicGatesBoardProps {
+  testNumber?: string
+}
+
+// Helper functions for evaluation
+const hasMoreOddThanEven = (num: string): boolean => {
+  let oddCount = 0
+  let evenCount = 0
+  for (const digit of num) {
+    const d = parseInt(digit)
+    if (d % 2 === 0) evenCount++
+    else oddCount++
+  }
+  return oddCount > evenCount
+}
+
+const hasLessThan12Digits = (num: string): boolean => {
+  return num.length < 12
+}
+
+const isDivisibleBy9 = (num: string): boolean => {
+  const n = parseInt(num)
+  return !isNaN(n) && n % 9 === 0
+}
+
+const isInFirstDigitsOfPi = (num: string): boolean => {
+  const piDigits = '31415926535897932384626433832795028841971693993751'
+  return piDigits.includes(num)
+}
+
+const containsTwoDigitPerfectSquare = (num: string): boolean => {
+  const perfectSquares = ['16', '25', '36', '49', '64', '81']
+  return perfectSquares.some(sq => num.includes(sq))
+}
+
+const isLargerWhenReversed = (num: string): boolean => {
+  const reversed = num.split('').reverse().join('')
+  return parseInt(reversed) > parseInt(num)
+}
+
+const containsPerfectNumber = (num: string): boolean => {
+  const perfectNumbers = ['6', '28', '496', '8128']
+  return perfectNumbers.some(pn => num.includes(pn))
+}
+
+const startsWithTwoDigitPrime = (num: string): boolean => {
+  if (num.length < 2) return false
+  const firstTwo = num.substring(0, 2)
+  const twoDigitPrimes = ['11', '13', '17', '19', '23', '29', '31', '37', '41', '43', '47', '53', '59', '61', '67', '71', '73', '79', '83', '89', '97']
+  return twoDigitPrimes.includes(firstTwo)
+}
+
+// Export function to check if a number results in W being true
+export const evaluateCircuitForNumber = (testNumber: string): boolean => {
+  if (!testNumber) return false
+
+  const a = hasMoreOddThanEven(testNumber)
+  const b = hasLessThan12Digits(testNumber)
+  const c = isDivisibleBy9(testNumber)
+  const d = isInFirstDigitsOfPi(testNumber)
+  const e = containsTwoDigitPerfectSquare(testNumber)
+  const f = isLargerWhenReversed(testNumber)
+  const g = containsPerfectNumber(testNumber)
+  const h = startsWithTwoDigitPrime(testNumber)
+
+  // Layer 1
+  const i = a && b
+  const j = c || !d
+  const k = e || f
+  const l = g && h
+  const m = !a || e
+  const n = !b || f
+  const o = c || !g
+  const p = d && h
+
+  // Layer 2
+  const q = !i || j
+  const r = k || !l
+  const s = !(m && n)
+  const t = o || !p
+
+  // Layer 3
+  const u = !(q || r)
+  const v = s && !t
+
+  // Final
+  const w = u && v
+
+  return w
+}
+
+const LogicGatesBoard = ({ testNumber = '' }: LogicGatesBoardProps) => {
   // Input states (a-h)
   const [inputs, setInputs] = useState<Record<string, boolean>>({
     a: false,
@@ -13,74 +104,25 @@ const LogicGatesBoard = () => {
     h: false,
   })
 
-  const [testNumber, setTestNumber] = useState('')
-
   const toggleInput = (id: string) => {
     setInputs(prev => ({ ...prev, [id]: !prev[id] }))
   }
 
-  // Criterion evaluation functions
-  const hasMoreOddThanEven = (num: string): boolean => {
-    let oddCount = 0
-    let evenCount = 0
-    for (const digit of num) {
-      const d = parseInt(digit)
-      if (d % 2 === 0) evenCount++
-      else oddCount++
+  // Update inputs when testNumber changes
+  useEffect(() => {
+    if (testNumber) {
+      setInputs({
+        a: hasMoreOddThanEven(testNumber),
+        b: hasLessThan12Digits(testNumber),
+        c: isDivisibleBy9(testNumber),
+        d: isInFirstDigitsOfPi(testNumber),
+        e: containsTwoDigitPerfectSquare(testNumber),
+        f: isLargerWhenReversed(testNumber),
+        g: containsPerfectNumber(testNumber),
+        h: startsWithTwoDigitPrime(testNumber),
+      })
     }
-    return oddCount > evenCount
-  }
-
-  const hasLessThan12Digits = (num: string): boolean => {
-    return num.length < 12
-  }
-
-  const isDivisibleBy9 = (num: string): boolean => {
-    const n = parseInt(num)
-    return !isNaN(n) && n % 9 === 0
-  }
-
-  const isInFirstDigitsOfPi = (num: string): boolean => {
-    const piDigits = '31415926535897932384626433832795028841971693993751'
-    return piDigits.includes(num)
-  }
-
-  const containsTwoDigitPerfectSquare = (num: string): boolean => {
-    const perfectSquares = ['16', '25', '36', '49', '64', '81']
-    return perfectSquares.some(sq => num.includes(sq))
-  }
-
-  const isLargerWhenReversed = (num: string): boolean => {
-    const reversed = num.split('').reverse().join('')
-    return parseInt(reversed) > parseInt(num)
-  }
-
-  const containsPerfectNumber = (num: string): boolean => {
-    const perfectNumbers = ['6', '28', '496', '8128']
-    return perfectNumbers.some(pn => num.includes(pn))
-  }
-
-  const startsWithTwoDigitPrime = (num: string): boolean => {
-    if (num.length < 2) return false
-    const firstTwo = num.substring(0, 2)
-    const twoDigitPrimes = ['11', '13', '17', '19', '23', '29', '31', '37', '41', '43', '47', '53', '59', '61', '67', '71', '73', '79', '83', '89', '97']
-    return twoDigitPrimes.includes(firstTwo)
-  }
-
-  const handleSubmit = () => {
-    if (!testNumber) return
-
-    setInputs({
-      a: hasMoreOddThanEven(testNumber),
-      b: hasLessThan12Digits(testNumber),
-      c: isDivisibleBy9(testNumber),
-      d: isInFirstDigitsOfPi(testNumber),
-      e: containsTwoDigitPerfectSquare(testNumber),
-      f: isLargerWhenReversed(testNumber),
-      g: containsPerfectNumber(testNumber),
-      h: startsWithTwoDigitPrime(testNumber),
-    })
-  }
+  }, [testNumber])
 
   // Helper to get input value
   const getInput = (name: string): boolean => inputs[name] || false
@@ -131,19 +173,6 @@ const LogicGatesBoard = () => {
 
   return (
     <div className="logic-gates-container">
-      <div className="logic-test-input">
-        <input
-          type="text"
-          value={testNumber}
-          onChange={(e) => setTestNumber(e.target.value)}
-          placeholder="Enter a number"
-          className="logic-number-input"
-        />
-        <button onClick={handleSubmit} className="logic-submit-btn">
-          Submit
-        </button>
-      </div>
-
       <div className="logic-row">
         <div className="logic-row-label">Inputs</div>
         <div className="logic-row-content">
