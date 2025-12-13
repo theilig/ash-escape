@@ -70,57 +70,57 @@ const ChemistryMixingPuzzle = ({ onGoalCompleted }: ChemistryMixingPuzzleProps) 
     
     // Reaction 1: CH₄ + O₂ → CH₃OH (Heat: warm, Catalyst: medium)
     if (hasMethane && hasOxygen && temperature === 'warm' && catalyst === 'medium') {
-      return { product: 'methanol', isGoal: false }
+      return { product: 'methanol', isGoal: false, consumedChemicals: ['methane'] }
     }
     
     // Reaction 2: CH₃OH + O₂ → CH₂O (Heat: hot, Catalyst: strong)
     if (hasMethanol && hasOxygen && temperature === 'hot' && catalyst === 'strong') {
-      return { product: 'formaldehyde', isGoal: false }
+      return { product: 'formaldehyde', isGoal: false, consumedChemicals: ['methanol'] }
     }
     
     // Reaction 3 (GOAL): CH₂O + CO + O₂ → CH₃COOH (Heat: warm, Catalyst: very strong)
     if (hasFormaldehyde && hasCO && hasOxygen && temperature === 'warm' && catalyst === 'very strong') {
-      return { product: 'aceticacid', isGoal: true }
+      return { product: 'aceticacid', isGoal: true, consumedChemicals: ['formaldehyde', 'carbonmonoxide'] }
     }
     
     // Reaction 4: C₂H₅OH → C₂H₄ (Heat: hot, Catalyst: weak)
     if (hasEthanol && temperature === 'hot' && catalyst === 'weak') {
-      return { product: 'ethylene', isGoal: false }
+      return { product: 'ethylene', isGoal: false, consumedChemicals: ['ethanol'] }
     }
     
     // Reaction 5 (GOAL): C₂H₄ + H₂ → C₂H₆ (Heat: warm, Catalyst: very strong)
     if (hasEthylene && hasHydrogen && temperature === 'warm' && catalyst === 'very strong') {
-      return { product: 'ethane', isGoal: true }
+      return { product: 'ethane', isGoal: true, consumedChemicals: ['ethylene'] }
     }
     
     // Reaction 6: N₂ + H₂ → NH₃ (Heat: hot, Catalyst: medium)
     if (hasNitrogen && hasHydrogen && temperature === 'hot' && catalyst === 'medium') {
-      return { product: 'ammonia', isGoal: false }
+      return { product: 'ammonia', isGoal: false, consumedChemicals: ['nitrogen'] }
     }
     
     // Reaction 7: NH₃ + O₂ → NO (Heat: very hot, Catalyst: very strong)
     if (hasAmmonia && hasOxygen && temperature === 'very hot' && catalyst === 'very strong') {
-      return { product: 'nitricoxide', isGoal: false }
+      return { product: 'nitricoxide', isGoal: false, consumedChemicals: ['ammonia'] }
     }
     
     // Reaction 8 (GOAL): NO + O₂ + H₂O → HNO₃ (Heat: off, Catalyst: none)
     if (hasNO && hasOxygen && hasWater && temperature === 'off' && catalyst === 'none') {
-      return { product: 'nitricacid', isGoal: true }
+      return { product: 'nitricacid', isGoal: true, consumedChemicals: ['nitricoxide'] }
     }
     
     // Reaction 9: S + O₂ → SO₂ (Heat: warm, Catalyst: none)
     if (hasSulfur && hasOxygen && temperature === 'warm' && catalyst === 'none') {
-      return { product: 'sulfurdioxide', isGoal: false }
+      return { product: 'sulfurdioxide', isGoal: false, consumedChemicals: ['sulfur'] }
     }
     
     // Reaction 10: SO₂ + O₂ → SO₃ (Heat: hot, Catalyst: medium)
     if (hasSO2 && hasOxygen && temperature === 'hot' && catalyst === 'medium') {
-      return { product: 'sulfurtrioxide', isGoal: false }
+      return { product: 'sulfurtrioxide', isGoal: false, consumedChemicals: ['sulfurdioxide'] }
     }
     
     // Reaction 11 (GOAL): SO₃ + H₂O → H₂SO₄ (Heat: off, Catalyst: none)
     if (hasSO3 && hasWater && temperature === 'off' && catalyst === 'none') {
-      return { product: 'sulfuricacid', isGoal: true }
+      return { product: 'sulfuricacid', isGoal: true, consumedChemicals: ['sulfurtrioxide'] }
     }
     
     return null
@@ -233,6 +233,11 @@ const ChemistryMixingPuzzle = ({ onGoalCompleted }: ChemistryMixingPuzzleProps) 
       
       // Unlock the product and clear the mix after reaction animation (1.5 seconds)
       setTimeout(() => {
+        // Remove consumed chemicals from unlocked chemicals
+        if (result.consumedChemicals && result.consumedChemicals.length > 0) {
+          setUnlockedChemicals(prev => prev.filter(id => !result.consumedChemicals.includes(id)))
+        }
+        
         // Only add to draggable reagents if it's not a goal
         if (!result.isGoal && !unlockedChemicals.includes(result.product)) {
           setUnlockedChemicals(prev => [...prev, result.product])

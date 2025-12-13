@@ -28,12 +28,16 @@ const TranslationPage = () => {
 
   return (
     <PuzzleView
-      title="Door Number Four"
+      title="Things That Grow the Same Way Everywhere"
       prompt="There is a box that can store 50 blocks, and next to it a set of blocks"
       description=""
-      hints={[]}
+      hints={[
+        'When you submit the first blocks light up when they are correct',
+        'With one exception each group is higher than the one before',
+        'The groups don\'t grow linearly, but they don\'t double either',
+      ]}
       onSubmit={handleSubmit}
-      inputLabel=""
+      inputLabel="check"
       statusMessage={statusMessage}
     >
       <FibonacciDragPuzzle ref={puzzleRef} />

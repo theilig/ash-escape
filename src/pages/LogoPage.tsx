@@ -13,7 +13,9 @@ export default function LogoPage() {
 
   const handleSubmit = (attempt: string) => {
     const trimmed = attempt.trim()
-    const numericValue = parseInt(trimmed, 10)
+    // Strip out 'km' or 'KM' if present
+    const cleaned = trimmed.replace(/\s*(km|KM)\s*$/i, '')
+    const numericValue = parseInt(cleaned, 10)
 
     // Calculate the route sum
     const route = [
@@ -65,21 +67,22 @@ export default function LogoPage() {
 
     if (numericValue === total) {
       completePuzzle(3)
-      navigate('/puzzle/r')
+      navigate('/puzzle/r/intro')
     } else {
       setStatusMessage('Access Denied')
     }
   }
 
   const hints = [
-    'The keypad looks like an odometer on a car.',
-    'How do we know which place was visited first when he left home?',
-    'Maybe the names have something to do with it.',
+    'Order matters',
+    'Names matter',
+    'You won\'t find the correct order in an English dictionary',
+    'The answer should be in kilometers',
   ]
 
   return (
     <PuzzleView
-      title="Door Number Five"
+      title="Nine Lives, Many Errands"
       prompt="There is a keypad here with numbers"
       description=""
       hints={hints}

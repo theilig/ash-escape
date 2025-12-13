@@ -14,7 +14,7 @@ const TangramPage = () => {
     if (normalized === 'CANDLES') {
       setFeedback(null)
       completePuzzle(1)
-      navigate('/puzzle/n')
+      navigate('/puzzle/n/intro')
     } else {
       setFeedback('Incorrect. Try again.')
     }
@@ -22,7 +22,7 @@ const TangramPage = () => {
 
   return (
     <PuzzleView
-      title="Door Number Three"
+      title="Nothing Ever Stays Where You Left It"
       prompt=""
       description=""
       hints={[

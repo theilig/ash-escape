@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react'
 
-type GameStatus = 'idle' | 'running' | 'success' | 'failure'
+type GameStatus = 'idle' | 'running' | 'paused' | 'success' | 'failure'
 
 interface ProgressState {
   solvedCount: number
@@ -24,6 +24,8 @@ interface GameContextValue {
   totalPuzzles: number
   solvedCount: number
   startGame: () => void
+  pauseGame: () => void
+  resumeGame: () => void
   completePuzzle: (nextSolvedCount: number) => void
   markSuccess: () => void
   forceFailure: () => void
@@ -148,6 +150,14 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
     setProgress(initialProgress)
   }, [])
 
+  const pauseGame = useCallback(() => {
+    setStatus('paused')
+  }, [])
+
+  const resumeGame = useCallback(() => {
+    setStatus('running')
+  }, [])
+
   const completePuzzle = useCallback((nextSolvedCount: number) => {
     setProgress((prev) => {
       if (nextSolvedCount <= prev.solvedCount) {
@@ -184,11 +194,13 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
       totalPuzzles: TOTAL_PUZZLES,
       solvedCount: progress.solvedCount,
       startGame,
+      pauseGame,
+      resumeGame,
       completePuzzle,
       markSuccess,
       forceFailure,
     }),
-    [completePuzzle, markSuccess, progress.solvedCount, startGame, status, timeRemaining]
+    [completePuzzle, markSuccess, pauseGame, progress.solvedCount, resumeGame, startGame, status, timeRemaining]
   )
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>

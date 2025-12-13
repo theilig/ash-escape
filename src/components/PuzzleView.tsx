@@ -82,7 +82,7 @@ const PuzzleView = ({
 
       {children}
 
-      {inputLabel && (
+      {inputLabel && inputLabel.trim() !== '' && inputLabel !== 'check' && (
         <label className="puzzle-input">
           <span>{inputLabel}</span>
           <textarea
@@ -112,9 +112,16 @@ const PuzzleView = ({
             )}
           </div>
         )}
-        <button type="button" onClick={() => onSubmit(attempt)}>
-          Submit solution
-        </button>
+        {inputLabel && inputLabel.trim() !== '' && inputLabel === 'check' && (
+          <button type="button" onClick={() => onSubmit('')}>
+            Check
+          </button>
+        )}
+        {inputLabel && inputLabel.trim() !== '' && inputLabel !== 'check' && (
+          <button type="button" onClick={() => onSubmit(attempt)}>
+            Submit solution
+          </button>
+        )}
       </div>
 
       {statusMessage && <div className="puzzle-status">{statusMessage}</div>}

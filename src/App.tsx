@@ -1,7 +1,13 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import './App.css'
 import { GameProvider } from './context/GameContext'
+import ScrollToTop from './components/ScrollToTop'
 import LandingPage from './pages/LandingPage'
+import IntroPage from './pages/IntroPage'
+import TangramIntroPage from './pages/TangramIntroPage'
+import ChemistryIntroPage from './pages/ChemistryIntroPage'
+import LogoIntroPage from './pages/LogoIntroPage'
+import TranslationIntroPage from './pages/TranslationIntroPage'
 import PuzzleLayout from './components/PuzzleLayout'
 import TangramPage from './pages/TangramPage'
 import ChemistryPage from './pages/ChemistryPage'
@@ -16,8 +22,14 @@ import TestPage from './pages/TestPage'
 const App = () => (
   <GameProvider>
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/intro" element={<IntroPage />} />
+        <Route path="/puzzle/a/intro" element={<TangramIntroPage />} />
+        <Route path="/puzzle/n/intro" element={<ChemistryIntroPage />} />
+        <Route path="/puzzle/d/intro" element={<LogoIntroPage />} />
+        <Route path="/puzzle/r/intro" element={<TranslationIntroPage />} />
         <Route path="/test" element={<TestPage />} />
         <Route element={<PuzzleLayout />}>
           <Route path="/puzzle/a" element={<TangramPage />} />
