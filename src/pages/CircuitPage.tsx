@@ -19,7 +19,7 @@ export default function PuzzleSixPage() {
     // Check if the number results in W being true
     if (evaluateCircuitForNumber(trimmed)) {
       completePuzzle(5)
-      navigate('/puzzle/w')
+      navigate('/puzzle/w/intro')
     } else {
       setStatusMessage('Incorrect')
     }
@@ -33,7 +33,7 @@ export default function PuzzleSixPage() {
 
   return (
     <PuzzleView
-      title="Door Number Six"
+      title="Only When All Agree"
       prompt="A circuit board lies before you"
       description=""
       hints={hints}

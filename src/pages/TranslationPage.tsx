@@ -19,7 +19,7 @@ const TranslationPage = () => {
       const isCorrect = await puzzleRef.current.startVerification()
       if (isCorrect) {
         completePuzzle(4)
-        navigate('/puzzle/e')
+        navigate('/puzzle/e/intro')
       } else {
         setStatusMessage('Check your arrangement')
       }

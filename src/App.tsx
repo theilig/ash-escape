@@ -8,6 +8,8 @@ import TangramIntroPage from './pages/TangramIntroPage'
 import ChemistryIntroPage from './pages/ChemistryIntroPage'
 import LogoIntroPage from './pages/LogoIntroPage'
 import TranslationIntroPage from './pages/TranslationIntroPage'
+import CircuitIntroPage from './pages/CircuitIntroPage'
+import PasswordIntroPage from './pages/PasswordIntroPage'
 import PuzzleLayout from './components/PuzzleLayout'
 import TangramPage from './pages/TangramPage'
 import ChemistryPage from './pages/ChemistryPage'
@@ -30,6 +32,8 @@ const App = () => (
         <Route path="/puzzle/n/intro" element={<ChemistryIntroPage />} />
         <Route path="/puzzle/d/intro" element={<LogoIntroPage />} />
         <Route path="/puzzle/r/intro" element={<TranslationIntroPage />} />
+        <Route path="/puzzle/e/intro" element={<CircuitIntroPage />} />
+        <Route path="/puzzle/w/intro" element={<PasswordIntroPage />} />
         <Route path="/test" element={<TestPage />} />
         <Route element={<PuzzleLayout />}>
           <Route path="/puzzle/a" element={<TangramPage />} />

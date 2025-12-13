@@ -2,11 +2,6 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGame } from '../context/GameContext'
 import PuzzleView from '../components/PuzzleView'
-import {
-  isRightTruncatablePrime,
-  getRightTruncatablePrimeIndex,
-  getDateForPrimeIndex,
-} from '../data/rightTruncatablePrimes'
 
 const PasswordPage = () => {
   const { completePuzzle, markSuccess } = useGame()
@@ -16,6 +11,14 @@ const PasswordPage = () => {
   const [newPasswordFeedback, setNewPasswordFeedback] = useState('')
   const [currentPasswordFeedback, setCurrentPasswordFeedback] = useState('')
 
+  // The last 4 passwords (Pascal's triangle diagonals)
+  const lastFourPasswords = [
+    '11111111',
+    '12345678',
+    '13610152128',
+    '1410203556'
+  ]
+
   const handleNewPasswordChange = (value: string) => {
     setNewPassword(value)
     
@@ -24,28 +27,13 @@ const PasswordPage = () => {
       return
     }
 
-    // Check if it's a valid integer
-    const num = parseInt(value, 10)
-    if (isNaN(num) || num.toString() !== value) {
-      setNewPasswordFeedback('Invalid Password')
+    // Check if it matches any of the last 4 passwords
+    if (lastFourPasswords.includes(value)) {
+      setNewPasswordFeedback('You cannot repeat one of your last 4 passwords')
       return
     }
 
-    // Check if it's a right truncatable prime
-    if (!isRightTruncatablePrime(num)) {
-      setNewPasswordFeedback('Invalid Password')
-      return
-    }
-
-    // Check if it's one of the first 60 (indices 0-59)
-    const index = getRightTruncatablePrimeIndex(num)
-    if (index >= 0 && index < 60) {
-      const date = getDateForPrimeIndex(index)
-      setNewPasswordFeedback(`Password already used on ${date}\nYou cannot re-use one of your last 60 passwords`)
-      return
-    }
-
-    // Valid but not in first 60
+    // Valid password
     setNewPasswordFeedback('')
   }
 
@@ -55,18 +43,23 @@ const PasswordPage = () => {
   }
 
   const handleSubmit = () => {
-    const currentNum = parseInt(currentPassword, 10)
+    // Check if new password is valid (not one of the last 4)
+    if (!newPassword) {
+      setNewPasswordFeedback('New password is required')
+      return
+    }
     
-    // The 61st prime (index 60) is the correct current password
-    if (isRightTruncatablePrime(currentNum)) {
-      const index = getRightTruncatablePrimeIndex(currentNum)
-      if (index === 60) {
-        // Correct: the 61st prime
-        completePuzzle(6)
-        markSuccess()
-        navigate('/success')
-        return
-      }
+    if (lastFourPasswords.includes(newPassword)) {
+      setNewPasswordFeedback('You cannot repeat one of your last 4 passwords')
+      return
+    }
+    
+    // Check if current password starts with 15153570
+    if (currentPassword.startsWith('15153570')) {
+      completePuzzle(6)
+      markSuccess()
+      navigate('/success')
+      return
     }
     
     setCurrentPasswordFeedback('Invalid current password')
@@ -74,13 +67,13 @@ const PasswordPage = () => {
 
   return (
     <PuzzleView
-      title="Door Number Two"
+      title="You've Used This Before"
       prompt="Password Reset Required"
       description=""
       hints={[
-        <p key="hint-1">Only certain characters appear to be allowed</p>,
-        <p key="hint-2">Do the early passwords help figure out the later ones?</p>,
-        <p key="hint-3">Some numbers appear to only be valid at the beginning, others are only valid when they aren't first (and some not at all)</p>,
+        <p key="hint-1">Only 8 rows are sufficient</p>,
+        <p key="hint-2">It seems like not many characters are valid</p>,
+        <p key="hint-3">Find the pattern of the previous passwords to deduce the current one</p>,
       ]}
       onSubmit={handleSubmit}
       inputLabel=""
@@ -121,6 +114,10 @@ const PasswordPage = () => {
             <p className="password-feedback">{currentPasswordFeedback}</p>
           )}
         </div>
+
+        <button type="button" onClick={handleSubmit} className="password-submit-btn">
+          Submit
+        </button>
       </div>
     </PuzzleView>
   )
